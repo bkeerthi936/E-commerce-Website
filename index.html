@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Online Shopping</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>ShopEase</h1>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#categories">Categories</a>
+            <a href="#cart">Cart 🛒 (<span id="cart-count">0</span>)</a>
+            <a href="#order-history">Order History</a>
+            <a href="#wishlist">Wishlist ❤️</a>
+            <a href="#account">Login / Register</a>
+            <span id="logged-user"></span>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Welcome to ShopEase</h2>
+        <p>Discover your favourite products at the best prices.</p>
+        <a href="#products" class="shop-btn">Shop Now</a>
+    </section>
+
+    <section id="categories">
+        <h2>Shop by Category</h2>
+        <div class="categories">
+            <button onclick="filterCategory('All')">All</button>
+            <button onclick="filterCategory('Electronics')">Electronics</button>
+            <button onclick="filterCategory('Clothing')">Clothing</button>
+            <button onclick="filterCategory('Accessories')">Accessories</button>
+        </div>
+    </section>
+
+    <section id="products">
+        <h2>Our Products</h2>
+
+        <div class="filters">
+            <input type="text" id="search"
+                   placeholder="Search products..."
+                   oninput="displayProducts()">
+
+            <input type="number" id="min-price"
+                   placeholder="Min Price"
+                   oninput="displayProducts()">
+
+            <input type="number" id="max-price"
+                   placeholder="Max Price"
+                   oninput="displayProducts()">
+        </div>
+
+        <div class="product-grid" id="product-list"></div>
+    </section>
+
+<section id="product-details" hidden>
+    <button onclick="backToProducts()">← Back to Products</button>
+
+    <div id="details-content"></div>
+</section>
+
+    <section id="cart">
+        <h2>Shopping Cart</h2>
+        <div id="cart-items"></div>
+        <h3>Total: ₹<span id="cart-total">0</span></h3>
+        <button onclick="clearCart()">Clear Cart</button>
+        <button onclick="openCheckout()">Proceed to Checkout</button>
+    </section>
+
+<!-- Checkout Section -->
+<section id="checkout" hidden>
+    <h2>Checkout</h2>
+
+    <div class="checkout-container">
+        <h3>Customer Details</h3>
+
+        <form id="checkout-form" onsubmit="placeOrder(event)">
+
+            <label>Full Name</label>
+            <input type="text" id="customer-name"
+                   placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="customer-email"
+                   placeholder="Enter your email" required>
+
+            <label>Phone Number</label>
+            <input type="tel" id="customer-phone"
+                   placeholder="Enter your phone number"
+                   pattern="[0-9]{10}" required>
+
+            <label>Delivery Address</label>
+            <textarea id="customer-address"
+                      placeholder="Enter your delivery address"
+                      required></textarea>
+
+            <h3>Order Summary</h3>
+            <div id="checkout-summary"></div>
+
+            <button type="submit">Place Order</button>
+        </form>
+    </div>
+</section>
+
+
+<!-- Order History Section -->
+<section id="order-history">
+    <h2>My Order History</h2>
+
+    <div id="order-list">
+        <p>No orders placed yet.</p>
+    </div>
+    <!-- Wishlist Section -->
+<section id="wishlist">
+    <h2>My Wishlist ❤️</h2>
+    <div id="wishlist-items"></div>
+</section>
+<!-- Product Reviews Section -->
+<section id="reviews">
+    <h2>Customer Reviews ⭐</h2>
+
+    <div class="checkout-container">
+        <form id="review-form" onsubmit="addReview(event)">
+            <label>Product Name</label>
+            <select id="review-product" required>
+                <option value="">Select a product</option>
+                <option value="Wireless Headphones">Wireless Headphones</option>
+                <option value="Smart Watch">Smart Watch</option>
+                <option value="Men's T-Shirt">Men's T-Shirt</option>
+                <option value="Women's Jacket">Women's Jacket</option>
+                <option value="Handbag">Handbag</option>
+                <option value="Sunglasses">Sunglasses</option>
+            </select>
+
+            <label>Your Rating</label>
+            <select id="review-rating" required>
+                <option value="">Select rating</option>
+                <option value="5">⭐⭐⭐⭐⭐ (5 Stars)</option>
+                <option value="4">⭐⭐⭐⭐ (4 Stars)</option>
+                <option value="3">⭐⭐⭐ (3 Stars)</option>
+                <option value="2">⭐⭐ (2 Stars)</option>
+                <option value="1">⭐ (1 Star)</option>
+            </select>
+
+            <label>Your Review</label>
+            <textarea id="review-text"
+                      placeholder="Write your review..."
+                      required></textarea>
+
+            <button type="submit">Submit Review</button>
+        </form>
+    </div>
+
+    <div id="review-list"></div>
+</section>
+</section>
+
+<!-- Login and Registration Section -->
+<section id="account">
+    <h2>Welcome to ShopEase</h2>
+    <p id="user-message">Please login to your account.</p>
+
+    <div class="checkout-container">
+
+        <h3>Login</h3>
+
+        <form id="login-form" onsubmit="loginUser(event)">
+            <label>Email Address</label>
+            <input type="email" id="login-email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="login-password"
+                   placeholder="Enter your password" required>
+
+            <button type="submit">Login</button>
+        </form>
+            <button onclick="logoutUser()">Logout</button>
+
+        <hr>
+
+        <h3>Create New Account</h3>
+
+        <form id="register-form" onsubmit="registerUser(event)">
+            <label>Full Name</label>
+            <input type="text" id="register-name"
+                   placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="register-email"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="register-password"
+                   placeholder="Create password" minlength="6" required>
+
+            <button type="submit">Register</button>
+        </form>
+
+    </div>
+</section>
+
+    <footer>
+        <p>© 2026 ShopEase. All Rights Reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
